@@ -90,7 +90,7 @@ function listParts() {
     const color = part.color.charAt(0).toUpperCase() + part.color.slice(1);
 
     console.log(`ID: ${part.id} | Status: ${part.status}`);
-    console.log(`Características: ${part.weight.toFixed(1)}g, ${part.length.toFixed(1)}cm na cor ${color}, `);
+    console.log(`Características: ${part.weight.toFixed(1)}g, ${part.length.toFixed(1)}cm na cor ${color}. `);
     if (part.reasons.length > 0) {
       console.log(`  Falhas encontradas: ${part.reasons.join(", ")}`);
     }

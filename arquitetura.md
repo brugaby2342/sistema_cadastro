@@ -105,9 +105,9 @@ sistema_cadastro/
     ├── `main.js`        ← principal: só chama o menu
     ├── `menu.js`        ← menu e interação com o usuário
     ├── `config.js`      ← constantes
-    ├── `pecas.js`       ← regras das peças
-    ├── `caixas.js`      ← regras das caixas
-    └── `relatorio.js`   ← relatório
+    ├── `parts.js`       ← regras das peças
+    ├── `boxes.js`      ← regras das caixas
+    └── `report.js`   ← relatório
 ```
 
 </br>

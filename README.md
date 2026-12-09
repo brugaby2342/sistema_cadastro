@@ -90,7 +90,7 @@ Descrevem **como** o sistema funciona: suas qualidades e restrições.
 O sistema deve ser executado no terminal (linha de comando), utilizando Node.js em versão LTS (20 ou superior).
 
 **RNF02: Linguagem e dependências**
-O sistema foi ser desenvolvido em JavaScript, utilizando apenas os recursos nativos do Node.js, sem bibliotecas externas.
+O sistema foi desenvolvido em JavaScript, utilizando apenas os recursos nativos do Node.js, sem bibliotecas externas.
 
 **RNF03: Armazenamento dos dados**
 Nesta versão, os dados são mantidos apenas em memória durante a execução. Ao encerrar o programa, os dados são perdidos.
@@ -166,9 +166,9 @@ Selecione uma das seguintes opções: 2
 
 ```
 ID: 1 | Status: Aprovada
-Medidas: 100.0g, Azul, 15.0cm
+Características: 100.0g, 15.0cm na cor Azul. 
 ID: 2 | Status: Reprovada
-Medidas: 90.0g, Vermelho, 15.0cm
+Características: 90.0g, 15.0cm na cor Vermelho. 
   Falhas encontradas: Peso fora do padrão (90.0g), Cor inválida (vermelho)
 ```
 
