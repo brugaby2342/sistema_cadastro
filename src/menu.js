@@ -29,7 +29,7 @@ async function askNumber(question) {
     const answer = (await rl.question(question)).trim().replace(",", ".");
     const number = Number(answer);
 
-    if (answer !== "" && !Number.isNaN(number)) {
+    if (answer !== "" && Number.isFinite(number)) {
       return number;
     }
     console.log("Valor inválido. Digite um número.");
