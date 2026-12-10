@@ -19,7 +19,41 @@ import {
 } from "./boxes.js";
 import { generateReport } from "./report.js";
 
+
+const REASON_LABELS = {
+  PESO: "Peso fora do padrão",
+  COR: "Cor inválida",
+  COMPRIMENTO: "Comprimento fora do padrão",
+};
+
+function formatReason(reason) {
+  const label = REASON_LABELS[reason.type] ?? reason.type;
+
+  switch (reason.type) {
+    case "PESO":
+      return `${label} (${reason.value.toFixed(1)}g)`;
+    case "COR":
+      return `${label} (${reason.value})`;
+    case "COMPRIMENTO":
+      return `${label} (${reason.value.toFixed(1)}cm)`;
+    default:
+      return `${label} (${reason.value})`;
+  }
+}
+
 // ---------- Entrada do menu ----------
+  
+
+      // if (reason.type === "PESO"){
+      //   console.log(`Peso fora do padrão (${reason.value.toFixed(1)}g)`);
+      // } 
+      // if (reason.type === "COR"){
+      //   console.log(`Cor inválida (${reason.value})`);
+      // }
+      // if (reason.type === "COMPRIMENTO"){
+      //   console.log(`Comprimento fora do padrão (${reason.value.toFixed(1)}cm)`);
+      // }
+
 
 const rl = readline.createInterface({ input, output });
 
@@ -66,15 +100,14 @@ async function registerPart() {
   const length = await askNumber("Digite o comprimento da peça (cm): ");
 
   const part = createPart(id, weight, color, length);
-
-if (part.status === "Aprovada") {
+  if (part.status === "Aprovada") {
     addToBox(part);
     console.log(`✔ Peça ${id} aprovada e adicionada.`);
   } else {
-    console.log(`✘ ATENÇÃO! Peça ${id} não passou no teste de qualidade.`);
-    console.log("Nem todos os requisitos de qualidade foram alcançados:");
-    for (const reason of part.reasons) {
-      console.log(`- ${reason}`);
+      console.log(`✘ ATENÇÃO! Peça ${id} não passou no teste de qualidade.`);
+      console.log("Nem todos os requisitos de qualidade foram alcançados:");
+  for (const reason of part.reasons) {
+    console.log(`- ${formatReason(reason)}`);
     }
   }
 }
@@ -92,7 +125,7 @@ function listParts() {
     console.log(`ID: ${part.id} | Status: ${part.status}`);
     console.log(`Características: ${part.weight.toFixed(1)}g, ${part.length.toFixed(1)}cm na cor ${color}. `);
     if (part.reasons.length > 0) {
-      console.log(`  Falhas encontradas: ${part.reasons.join(", ")}`);
+      console.log(`Falhas encontradas: ${part.reasons.map((reason) => formatReason(reason)).join(", ")}`);
     }
   }
 }
@@ -124,6 +157,8 @@ function listBoxes() {
   console.log(`Caixa atual (em aberto): ${currentBox.length}/${BOX_CAPACITY} peças.`);
 }
 
+
+
 function showReport() {
   const report = generateReport();
 
@@ -135,8 +170,9 @@ function showReport() {
 
   if (report.rejected > 0) {
     console.log("Os motivos para reprovação registrados são:");
-    for (const [reason, count] of Object.entries(report.reasonCounter)) {
-      console.log(`${reason}: ${count} vez(es)`);
+    for (const [reasonType, counter] of Object.entries(report.counter)) {
+      const label = REASON_LABELS[reasonType] ?? reasonType;
+      console.log(`${label}: (${counter} vez(es))`);
     }
   }
 }

@@ -16,13 +16,22 @@ export function validatePart(weight, color, length) {
   const reasons = [];
 
   if (weight < MIN_WEIGHT || weight > MAX_WEIGHT) {
-    reasons.push(`Peso fora do padrão (${weight.toFixed(1)}g)`);
+    reasons.push( {
+      type: "PESO",
+      value: weight
+    } );
   }
   if (!VALID_COLORS.has(color)) {
-    reasons.push(`Cor inválida (${color})`);
+    reasons.push( {
+      type: "COR",
+      value: color
+    } );
   }
   if (length < MIN_LENGTH || length > MAX_LENGTH) {
-    reasons.push(`Comprimento fora do padrão (${length.toFixed(1)}cm)`);
+    reasons.push( {
+      type: "COMPRIMENTO",
+      value: length
+    } );
   }
 
   return reasons;

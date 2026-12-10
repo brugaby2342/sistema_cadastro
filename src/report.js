@@ -11,13 +11,12 @@ export function generateReport() {
   const usedBoxes = closedBoxes.length + (currentBox.length > 0 ? 1 : 0);
 
   // Conta quantas vezes cada motivo de reprovação aparece
-  const reasonCounter = {};
+  const counter = {};
   for (const part of registeredParts) {
     for (const reason of part.reasons) {
-      const reasonType = reason.split(" (")[0];
-      reasonCounter[reasonType] = (reasonCounter[reasonType] || 0) + 1;
+      counter[reason.type] = (counter[reason.type] || 0) + 1;
     }
   }
   
-  return { total, approved, rejected, usedBoxes, reasonCounter };
+  return { total, approved, rejected, usedBoxes, counter };
 }
